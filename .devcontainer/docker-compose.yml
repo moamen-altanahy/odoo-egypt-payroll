@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ../:/workspace
+      - ../l10n_eg_payroll:/mnt/extra-addons/l10n_eg_payroll
+    command: >
+      odoo --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      -d odoo --db_host=db --db_user=odoo --db_password=odoo
+      --init=l10n_eg_payroll --without-demo=all
+      --http-interface=0.0.0.0 --http-port=8069 --workers=0
+
+volumes:
+  pgdata:

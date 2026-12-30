@@ -1,0 +1,16 @@
+{
+  "name": "Odoo Egypt Payroll (live demo)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "odoo",
+  "workspaceFolder": "/workspace",
+  "postStartCommand": "bash /workspace/.devcontainer/seed.sh",
+  "forwardPorts": [8069],
+  "portsAttributes": {
+    "8069": {
+      "label": "Odoo",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" }
+}
