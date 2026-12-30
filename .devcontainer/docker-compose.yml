@@ -19,11 +19,7 @@ services:
     volumes:
       - ../:/workspace
       - ../l10n_eg_payroll:/mnt/extra-addons/l10n_eg_payroll
-    command: >
-      odoo --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
-      -d odoo --db_host=db --db_user=odoo --db_password=odoo
-      --init=l10n_eg_payroll --without-demo=all
-      --http-interface=0.0.0.0 --http-port=8069 --workers=0
+    command: ["bash", "/workspace/.devcontainer/odoo-boot.sh"]
 
   # The dev container: a normal shell container that publishes Odoo on 8069,
   # so the forwarded port and its public visibility behave predictably.
@@ -34,7 +30,7 @@ services:
     volumes:
       - ../:/workspace
     command: >
-      bash -c "apt-get update -qq && apt-get install -y -qq socat curl python3 >/dev/null &&
+      bash -c "apt-get update -qq && apt-get install -y -qq socat curl >/dev/null &&
       socat TCP-LISTEN:8069,fork,reuseaddr TCP:odoo:8069"
 
 volumes:

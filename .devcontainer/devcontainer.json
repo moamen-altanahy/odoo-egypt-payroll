@@ -17,6 +17,5 @@
     "cpus": 2,
     "memory": "8gb",
     "storage": "32gb"
-  },
-  "postStartCommand": "bash /workspace/.devcontainer/seed-api.sh"
+  }
 }
