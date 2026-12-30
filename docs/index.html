@@ -200,10 +200,12 @@ odoo-bin --addons-path=/opt/odoo/addons -d your_db -i l10n_eg_payroll --stop-aft
       <p>Then set the payroll journal and the five accounts once, and run <em>Employees &gt; Payroll &gt; Generate
         Payslips</em> each month.</p>
       <div class="note">
-        <strong>There is no hosted demo, on purpose.</strong> Odoo Online, the free SaaS, does not allow installing
-        custom modules at all, and every host that does wants a card. So the evidence here is a recorded run on a real
-        instance, the screenshots above, and CI that installs the module on a clean database and runs the 27 tests on
-        every push.
+        <strong>Try it live:</strong> <a href="https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev">open the running instance</a> (login <code>admin</code>,
+        password <code>odoo-demo-2026</code>, sample data only). It is a free Codespace session: it stops after about
+        30 minutes idle and starts again on demand, so it is a live demo, not a permanent server. Odoo Online, the
+        free SaaS, cannot install custom modules at all, and every host that can wants a card, which is why the demo
+        runs this way. The other evidence is the recorded run above and CI that installs the module on a clean
+        database and runs the 27 tests on every push.
       </div>
     </div>
     <div class="lang-ar">
@@ -214,9 +216,11 @@ odoo-bin --addons-path=/opt/odoo/addons -d your_db -i l10n_eg_payroll --stop-aft
       <p>ثم اضبط دفتر الرواتب والحسابات الخمسة مرة واحدة، وشغّل <em>الموظفون &gt; الرواتب &gt; إنشاء الإفادات</em>
         كل شهر.</p>
       <div class="note">
-        <strong>لا يوجد رابط تجريبي مستضاف، وهذا مقصود.</strong> أودو أونلاين المجانية لا تسمح بتثبيت موديولات
-        مخصصة إطلاقاً، وكل استضافة تسمح بذلك تطلب بطاقة. لذلك الدليل هنا هو تشغيل مسجّل على نسخة حقيقية، والصور
-        أعلاه، وCI يُثبّت الموديول على قاعدة نظيفة ويشغّل الاختبارات الـ27 مع كل تحديث.
+        <strong>جرّبه حياً:</strong> <a href="https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev">افتح النسخة الشغالة</a> (الدخول <code>admin</code> وكلمة السر
+        <code>odoo-demo-2026</code>، وبيانات تجريبية فقط). هي جلسة Codespace مجانية: تتوقف بعد نحو 30 دقيقة خمول
+        وتعود عند الطلب، فهي عرض حي وليست سيرفراً دائماً. أودو أونلاين المجانية لا تسمح بتثبيت موديولات مخصصة
+        إطلاقاً، وكل استضافة تسمح بذلك تطلب بطاقة، ولهذا يعمل العرض بهذه الطريقة. والدليل الآخر هو التشغيل المسجّل
+        أعلاه وCI الذي يُثبّت الموديول على قاعدة نظيفة ويشغّل الاختبارات الـ27 مع كل تحديث.
       </div>
     </div>
   </section>
