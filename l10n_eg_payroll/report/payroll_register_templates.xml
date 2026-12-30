@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_payroll_register_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 11px;">
+                        <h2>Payroll register / كشف الرواتب</h2>
+                        <p class="text-muted">
+                            <span t-field="o.company_id.name"/> -
+                            period <span t-field="o.date_from"/> to <span t-field="o.date_to"/>
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th class="text-end">Gross</th>
+                                    <th class="text-end">Subscription wage</th>
+                                    <th class="text-end">Employee insurance</th>
+                                    <th class="text-end">Salary tax</th>
+                                    <th class="text-end">Net</th>
+                                    <th class="text-end">Employer insurance</th>
+                                    <th class="text-end">Employer cost</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="slip">
+                                    <td><span t-field="slip.employee_id.name"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.gross_wage)"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.subscription_wage)"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.employee_insurance)"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.tax_amount)"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.net_wage)"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.employer_insurance)"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(slip.employer_cost)"/></td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>Total (<span t-esc="len(docs)"/> payslips)</td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(docs.mapped('gross_wage')))"/></td>
+                                    <td class="text-end">-</td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(docs.mapped('employee_insurance')))"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(docs.mapped('tax_amount')))"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(docs.mapped('net_wage')))"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(docs.mapped('employer_insurance')))"/></td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(docs.mapped('employer_cost')))"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-muted" style="font-size: 10px;">
+                            Prepared from Odoo with the Egypt - Payroll module. Salary tax follows
+                            Income Tax Law 91/2005, Article 8 as replaced by Law 7/2024.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

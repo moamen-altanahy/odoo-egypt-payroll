@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Odoo 18 Community - module tests
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ODOO_VERSION: "18.0"
+      DB_NAME: odoo_ci
+      DB_USER: odoo
+      DB_PASSWORD: odoo
+      DB_HOST: 127.0.0.1
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PostgreSQL client and PDF prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpq-dev libxml2-dev libxslt1-dev \
+            libsasl2-dev libldap2-dev libssl-dev
+
+      - name: Download Odoo 18.0 Community
+        run: |
+          curl -sSL -o odoo.tar.gz "https://nightly.odoo.com/${ODOO_VERSION}/nightly/src/odoo_${ODOO_VERSION}.latest.tar.gz"
+          tar xzf odoo.tar.gz
+          mv odoo-${ODOO_VERSION}.* odoo
+          echo "Odoo source: $(ls -d odoo)"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r odoo/requirements.txt
+          python -m pip install lxml_html_clean
+
+      - name: Install wkhtmltopdf (report rendering)
+        run: sudo apt-get install -y --no-install-recommends wkhtmltopdf
+
+      - name: Install the module with tests
+        run: |
+          python odoo/odoo-bin \
+            --addons-path=odoo/addons,${{ github.workspace }} \
+            --db_host=$DB_HOST --db_port=5432 --db_user=$DB_USER --db_password=$DB_PASSWORD \
+            -d $DB_NAME \
+            --init=l10n_eg_payroll \
+            --without-demo=all \
+            --stop-after-init \
+            --test-enable \
+            --test-tags=/l10n_eg_payroll \
+            --log-level=test

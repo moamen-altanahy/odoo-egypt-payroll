@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Rates published by the National Organization for Social Insurance (NOSI).
+         Employee 11% and employer 18.75%, subscription wage between EGP 2,700 and
+         EGP 16,700, from 1 January 2026 (NOSI announcement of 30 November 2025).
+         A new record is added each January, the old ones stay for history. -->
+    <record id="insurance_rate_2026" model="l10n_eg.insurance.rate">
+        <field name="name">2026 - employee 11% / employer 18.75%</field>
+        <field name="date_from">2026-01-01</field>
+        <field name="date_to">2026-12-31</field>
+        <field name="employee_rate">11.0</field>
+        <field name="employer_rate">18.75</field>
+        <field name="min_wage">2700.0</field>
+        <field name="max_wage">16700.0</field>
+        <field name="note">NOSI announcement of 30 November 2025: subscription wage raised to EGP 2,700 - 16,700 from 1 January 2026. NOSI also announced employee 11.5% and employer 19.25% from January 2027; add that record when the 2027 ceiling is published.</field>
+    </record>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_eg_insurance_rate_list" model="ir.ui.view">
+        <field name="name">l10n_eg.insurance.rate.list</field>
+        <field name="model">l10n_eg.insurance.rate</field>
+        <field name="arch" type="xml">
+            <list string="Social Insurance Rates">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="employee_rate"/>
+                <field name="employer_rate"/>
+                <field name="min_wage"/>
+                <field name="max_wage"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_eg_insurance_rate_form" model="ir.ui.view">
+        <field name="name">l10n_eg.insurance.rate.form</field>
+        <field name="model">l10n_eg.insurance.rate</field>
+        <field name="arch" type="xml">
+            <form string="Social Insurance Rate">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                        </group>
+                        <group>
+                            <field name="employee_rate"/>
+                            <field name="employer_rate"/>
+                            <field name="min_wage"/>
+                            <field name="max_wage"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Source of the rates (NOSI decree, date)"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_eg_insurance_rate" model="ir.actions.act_window">
+        <field name="name">Insurance Rates</field>
+        <field name="res_model">l10n_eg.insurance.rate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

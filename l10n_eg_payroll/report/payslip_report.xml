@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_payslip" model="report.paperformat">
+        <field name="name">Egyptian Payslip A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="paperformat_payroll_register" model="report.paperformat">
+        <field name="name">Egyptian Payroll Register A4 landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Payslip (AR/EN)</field>
+        <field name="model">l10n_eg.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_eg_payroll.report_payslip_document</field>
+        <field name="report_file">l10n_eg_payroll.report_payslip_document</field>
+        <field name="print_report_name">'Payslip - %s - %s' % (object.employee_id.name, object.date_from)</field>
+        <field name="paperformat_id" ref="paperformat_payslip"/>
+        <field name="binding_model_id" ref="model_l10n_eg_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_payroll_register" model="ir.actions.report">
+        <field name="name">Payroll Register</field>
+        <field name="model">l10n_eg.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_eg_payroll.report_payroll_register_document</field>
+        <field name="report_file">l10n_eg_payroll.report_payroll_register_document</field>
+        <field name="print_report_name">'Payroll Register'</field>
+        <field name="paperformat_id" ref="paperformat_payroll_register"/>
+        <field name="binding_model_id" ref="model_l10n_eg_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

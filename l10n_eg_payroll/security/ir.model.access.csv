@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_eg_payslip_user,l10n_eg.payslip user,model_l10n_eg_payslip,hr.group_hr_user,1,1,1,0
+access_l10n_eg_payslip_manager,l10n_eg.payslip manager,model_l10n_eg_payslip,hr.group_hr_manager,1,1,1,1
+access_l10n_eg_insurance_rate_user,l10n_eg.insurance.rate user,model_l10n_eg_insurance_rate,hr.group_hr_user,1,0,0,0
+access_l10n_eg_insurance_rate_manager,l10n_eg.insurance.rate manager,model_l10n_eg_insurance_rate,hr.group_hr_manager,1,1,1,1
+access_l10n_eg_payroll_batch,l10n_eg.payroll.batch,model_l10n_eg_payroll_batch,hr.group_hr_user,1,1,1,1

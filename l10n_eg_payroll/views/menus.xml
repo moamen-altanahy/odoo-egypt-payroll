@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_l10n_eg_payroll_root"
+              name="Payroll"
+              parent="hr.menu_hr_root"
+              sequence="25"
+              groups="hr.group_hr_user"/>
+
+    <menuitem id="menu_l10n_eg_payslip"
+              name="Payslips"
+              parent="menu_l10n_eg_payroll_root"
+              action="action_l10n_eg_payslip"
+              sequence="10"/>
+
+    <menuitem id="menu_l10n_eg_payslip_generate"
+              name="Generate Payslips"
+              parent="menu_l10n_eg_payroll_root"
+              action="action_l10n_eg_payslip_generate"
+              sequence="20"/>
+
+    <menuitem id="menu_l10n_eg_payroll_config"
+              name="Configuration"
+              parent="menu_l10n_eg_payroll_root"
+              sequence="90"
+              groups="hr.group_hr_manager"/>
+
+    <menuitem id="menu_l10n_eg_insurance_rate"
+              name="Insurance Rates"
+              parent="menu_l10n_eg_payroll_config"
+              action="action_l10n_eg_insurance_rate"
+              sequence="10"/>
+</odoo>

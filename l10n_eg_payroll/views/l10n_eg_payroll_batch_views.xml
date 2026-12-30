@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_eg_payroll_batch_form" model="ir.ui.view">
+        <field name="name">l10n_eg.payroll.batch.form</field>
+        <field name="model">l10n_eg.payroll.batch</field>
+        <field name="arch" type="xml">
+            <form string="Generate Payslips">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="department_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    One payslip is created for every employee with an open contract in the period.
+                    Employees who already have a payslip for that exact period are skipped.
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_payslip_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="o.company_id"/>
+                    <div class="page" style="font-size: 12px;">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <h2 class="mb-0">Payslip</h2>
+                                <div class="text-muted">Salary statement for the period</div>
+                            </div>
+                            <div class="col-6 text-end" dir="rtl">
+                                <h2 class="mb-0">إفادة راتب</h2>
+                                <div class="text-muted">بيان بالراتب عن الفترة</div>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered mb-3">
+                            <tr>
+                                <th style="width: 22%;">Payslip no. / رقم الإفادة</th>
+                                <td style="width: 28%;"><span t-field="o.name"/></td>
+                                <th style="width: 22%;">Period / الفترة</th>
+                                <td style="width: 28%;">
+                                    <span t-field="o.date_from"/> - <span t-field="o.date_to"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Employee / الموظف</th>
+                                <td><span t-field="o.employee_id.name"/></td>
+                                <th>Job / الوظيفة</th>
+                                <td><span t-field="o.job_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Department / الإدارة</th>
+                                <td><span t-field="o.department_id.name"/></td>
+                                <th>National ID / الرقم القومي</th>
+                                <td><span t-field="o.employee_id.identification_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Company / الشركة</th>
+                                <td><span t-field="company.name"/></td>
+                                <th>Tax registration / الرقم الضريبي</th>
+                                <td><span t-field="company.l10n_eg_payroll_tax_number"/></td>
+                            </tr>
+                        </table>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <h4>Earnings</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>Basic wage</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.basic_wage)"/>
+                                            <span t-field="o.currency_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Allowances</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.allowances)"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="fw-bold">
+                                        <td>Gross wage</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.gross_wage)"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <h4>Employer contributions</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>Social insurance (employer share)</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.employer_insurance)"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total employer cost</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.employer_cost)"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <h4>Deductions</h4>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>
+                                            Social insurance (employee share)
+                                            <div class="text-muted" style="font-size: 10px;">
+                                                subscription wage
+                                                <span t-esc="'{:,.2f}'.format(o.subscription_wage)"/>
+                                                at <span t-esc="o.insurance_rate_id.employee_rate"/>%
+                                            </div>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.employee_insurance)"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Salary tax</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.tax_amount)"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="fw-bold">
+                                        <td>Net wage</td>
+                                        <td class="text-end">
+                                            <span t-esc="'{:,.2f}'.format(o.net_wage)"/>
+                                            <span t-field="o.currency_id.name"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <h4>Salary tax computation (annual basis)</h4>
+                        <p class="mb-1" style="font-size: 11px;">
+                            Annual gross <span t-esc="'{:,.2f}'.format(o.gross_wage * 12)"/> minus
+                            employee insurance <span t-esc="'{:,.2f}'.format(o.employee_insurance * 12)"/>
+                            minus personal exemption
+                            <span t-esc="'{:,.2f}'.format(o.personal_exemption)"/> =
+                            taxable income <span t-esc="'{:,.2f}'.format(o.annual_taxable_income)"/>,
+                            rounded down to the nearest EGP 10. Annual tax
+                            <span t-esc="'{:,.2f}'.format(o.annual_tax)"/>,
+                            monthly share <span t-esc="'{:,.2f}'.format(o.tax_amount)"/>.
+                        </p>
+                        <table class="table table-sm table-bordered" style="font-size: 11px;">
+                            <thead>
+                                <tr>
+                                    <th>Band (EGP)</th>
+                                    <th class="text-end">Rate</th>
+                                    <th class="text-end">Tax (EGP)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.tax_breakdown or []" t-as="band">
+                                    <td>
+                                        <span t-esc="'{:,.0f}'.format(band['from'])"/>
+                                        -
+                                        <span t-esc="'{:,.0f}'.format(band['to'])"/>
+                                    </td>
+                                    <td class="text-end"><span t-esc="'%g' % (band['rate'] * 100)"/>%</td>
+                                    <td class="text-end"><span t-esc="'{:,.2f}'.format(band['amount'])"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-muted" style="font-size: 10px;">
+                            Income Tax Law 91/2005, Article 8 as replaced by Law 7/2024 (salary tax from
+                            1 March 2024), Article 13/1 personal exemption. Social insurance per the
+                            National Organization for Social Insurance rates of the period.
+                        </p>
+
+                        <div class="row mt-5" dir="rtl">
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; margin-top: 30px;">
+                                    توقيع الموظف
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; margin-top: 30px;">
+                                    الموارد البشرية
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; margin-top: 30px;">
+                                    المدير المالي
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

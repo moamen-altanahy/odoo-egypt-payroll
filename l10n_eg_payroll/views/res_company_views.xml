@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_l10n_eg_payroll" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.l10n.eg.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr']" position="inside">
+                <block title="Egyptian Payroll" name="l10n_eg_payroll_setting_container"
+                       groups="hr.group_hr_manager">
+                    <setting id="l10n_eg_payroll_tax_number_setting"
+                             string="Tax registration"
+                             help="Printed on payslips and used on the monthly salary-tax return.">
+                        <field name="l10n_eg_payroll_tax_number" placeholder="e.g. 123-456-789"/>
+                    </setting>
+                    <setting id="l10n_eg_payroll_exemption_setting"
+                             string="Personal exemption"
+                             help="Annual personal exemption of Income Tax Law 91/2005, Article 13/1 (EGP 20,000 since Law 7/2024).">
+                        <field name="l10n_eg_payroll_personal_exemption"/>
+                    </setting>
+                    <setting id="l10n_eg_payroll_journal_setting" string="Payroll journal"
+                             help="Journal used when a payslip is posted to accounting.">
+                        <field name="l10n_eg_payroll_journal_id"/>
+                    </setting>
+                    <setting id="l10n_eg_payroll_accounts_setting" string="Payroll accounts"
+                             help="Accounts used by the salary journal entry.">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="l10n_eg_payroll_expense_account_id" string="Salary expense"
+                                       class="col-lg-6 o_light_label"/>
+                                <field name="l10n_eg_payroll_expense_account_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="l10n_eg_payroll_insurance_expense_account_id"
+                                       string="Employer insurance expense" class="col-lg-6 o_light_label"/>
+                                <field name="l10n_eg_payroll_insurance_expense_account_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="l10n_eg_payroll_net_payable_account_id" string="Net salary payable"
+                                       class="col-lg-6 o_light_label"/>
+                                <field name="l10n_eg_payroll_net_payable_account_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="l10n_eg_payroll_tax_payable_account_id" string="Salary tax payable"
+                                       class="col-lg-6 o_light_label"/>
+                                <field name="l10n_eg_payroll_tax_payable_account_id" class="col-lg-6"/>
+                            </div>
+                            <div class="row">
+                                <label for="l10n_eg_payroll_insurance_payable_account_id"
+                                       string="Social insurance payable" class="col-lg-6 o_light_label"/>
+                                <field name="l10n_eg_payroll_insurance_payable_account_id" class="col-lg-6"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
