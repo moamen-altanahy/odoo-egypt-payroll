@@ -62,8 +62,9 @@ jobs:
         run: sudo apt-get install -y --no-install-recommends wkhtmltopdf
 
       - name: Install the module with tests
+        working-directory: odoo
         run: |
-          python odoo/odoo-bin \
+          python -m odoo \
             --addons-path=odoo/addons,${{ github.workspace }} \
             --db_host=$DB_HOST --db_port=5432 --db_user=$DB_USER --db_password=$DB_PASSWORD \
             -d $DB_NAME \
