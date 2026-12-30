@@ -22,10 +22,11 @@ What a company gets:
   balanced salary journal entry in accounting, and the monthly salary-tax return
   (**Form 2**) as a CSV.
 
-See it running: **[live demo](https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev)** (login `admin` / `odoo-demo-2026`, sample data; a
-Codespace session that stops after 30 minutes idle and restarts on demand),
-[recorded walkthrough](media/demo.mp4) (65 seconds, silent) and the
+See it running: [recorded walkthrough](media/demo.mp4) (65 seconds, silent), the screenshots below, and the
 [case study page](https://moamen-altanahy.github.io/odoo-egypt-payroll/) in English and Arabic.
+
+There is **no hosted demo**. The module installs on any Odoo 18 Community instance with the commands under
+[Install](#install), and CI proves it: every push installs the module on a clean database and runs the 27 tests.
 
 | | |
 |---|---|
