@@ -12,8 +12,6 @@ services:
     image: odoo:18.0
     depends_on:
       - db
-    expose:
-      - "8069"
     environment:
       HOST: db
       USER: odoo
@@ -26,6 +24,18 @@ services:
       -d odoo --db_host=db --db_user=odoo --db_password=odoo
       --init=l10n_eg_payroll --without-demo=all
       --http-interface=0.0.0.0 --http-port=8069 --workers=0
+
+  # The dev container: a normal shell container that publishes Odoo on 8069,
+  # so the forwarded port and its public visibility behave predictably.
+  dev:
+    image: debian:bookworm-slim
+    depends_on:
+      - odoo
+    volumes:
+      - ../:/workspace
+    command: >
+      bash -c "apt-get update -qq && apt-get install -y -qq socat curl >/dev/null &&
+      socat TCP-LISTEN:8069,fork,reuseaddr TCP:odoo:8069"
 
 volumes:
   pgdata:
