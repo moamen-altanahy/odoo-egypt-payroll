@@ -22,6 +22,14 @@ What a company gets:
   balanced salary journal entry in accounting, and the monthly salary-tax return
   (**Form 2**) as a CSV.
 
+See it running: [recorded walkthrough](media/demo.mp4) (65 seconds, silent) and the
+[case study page](https://moamen-altanahy.github.io/odoo-egypt-payroll/) in English and Arabic.
+
+| | |
+|---|---|
+| ![Payslip](media/screenshots/05-payslip-report.png) | ![Payroll register](media/screenshots/06-payroll-register.png) |
+| Bilingual payslip with the band-by-band tax computation | Monthly payroll register for five employees |
+
 Verified against the published texts: the law itself
 ([Law 7/2024, Official Gazette](https://www.eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf))
 and the NOSI announcement of 30 November 2025 for the 2026 subscription wage.
