@@ -34,7 +34,7 @@ services:
     volumes:
       - ../:/workspace
     command: >
-      bash -c "apt-get update -qq && apt-get install -y -qq socat curl >/dev/null &&
+      bash -c "apt-get update -qq && apt-get install -y -qq socat curl python3 >/dev/null &&
       socat TCP-LISTEN:8069,fork,reuseaddr TCP:odoo:8069"
 
 volumes:

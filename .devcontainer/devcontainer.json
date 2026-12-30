@@ -3,7 +3,9 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "dev",
   "workspaceFolder": "/workspace",
-  "forwardPorts": [8069],
+  "forwardPorts": [
+    8069
+  ],
   "portsAttributes": {
     "8069": {
       "label": "Odoo",
@@ -11,5 +13,10 @@
       "visibility": "public"
     }
   },
-  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" }
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "postStartCommand": "bash /workspace/.devcontainer/seed-api.sh"
 }
